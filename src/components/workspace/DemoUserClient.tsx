@@ -4,6 +4,7 @@ import type { RequestInput, RunResponse } from "@/types/domain";
 import { SEED_REQUESTS } from "@/lib/seed";
 import { useStore } from "@/lib/store";
 import { PageHeader } from "@/components/ui/Page";
+import { LoadChart } from "@/components/ui/LoadChart";
 import { RunResult } from "@/components/ui/RunResult";
 import { KpiPanel } from "@/components/workspace/KpiPanel";
 import { ScenarioRow, Skeleton } from "@/components/workspace/Scenario";
@@ -30,9 +31,9 @@ export function DemoUserClient() {
   return (
     <>
       <PageHeader title="Coordinator demo" lead="You are Nusrat Jahan, Substation Coordinator. Each button runs one request through the agents." />
-      <div className="wrap space-y-8 pb-16">
+      <div className="wrap space-y-8">
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <ol className="tile">
+          <ol className="tile lg:sticky lg:top-24">
             {SCENARIOS.map((s) => <ScenarioRow key={s.code} code={s.code} title={s.title} says={s.says} busy={busy !== null} running={busy === s.code} active={shown?.code === s.code} onRun={() => go(s.code, requestFor(s.id))} />)}
           </ol>
           <section aria-label="Result" aria-live="polite" className="tile min-w-0 p-5">
@@ -41,7 +42,7 @@ export function DemoUserClient() {
                 {next && <button type="button" className="btn btn-primary" onClick={() => go("G5", { ...requestFor("REQ-2405"), window: next.time })}>Resubmit for {next.time}</button>}
                 <RunResult run={shown.response} />
               </div>
-            ) : <p className="text-muted">Press a run button. The verdict, numbers, cited procedures and agent trace appear here.</p>}
+            ) : <div className="space-y-5"><p className="text-muted">Press a run button. The verdict, numbers, cited procedures and agent trace appear here.</p><h2 className="text-2xl">Mirpur load today</h2><p>With one 50 MVA transformer under work, 100 MVA is left to carry this curve. That is why 14:00 clears and 19:00 does not.</p><LoadChart stationId="MIR" outMVA={50} height={300} /></div>}
           </section>
         </div>
         <KpiPanel />

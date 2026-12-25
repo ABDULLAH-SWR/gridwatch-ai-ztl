@@ -24,7 +24,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#main" className="btn btn-primary fixed left-3 top-3 z-[60] -translate-y-24 focus:translate-y-0">Skip to content</a>
         <StoreProvider>
           <Navbar />
-          <main id="main" className="flex-1 pb-20">{children}</main>
+          <main id="main" className="flex-1 pb-16">{children}</main>
           <footer className="border-t border-seam bg-tile"><div className="wrap flex flex-wrap items-center justify-between gap-4 py-6"><p className="text-sm text-muted">GridWatch AI is a demonstration. Turag Valley Power, its stations, people and tariff are fictional.</p><ResetButton /></div></footer>
           <Toaster />
         </StoreProvider>

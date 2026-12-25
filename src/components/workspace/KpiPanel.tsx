@@ -13,13 +13,13 @@ export function KpiPanel() {
     <section aria-labelledby="kpi-h" className="tile grid gap-8 p-5 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
       <div className="min-w-0">
         <h2 id="kpi-h">Decisions so far</h2>
-        <p className="mt-2 text-muted">{k.runs} runs in the audit chain. {k.openBreakers} breakers open. {k.notices} regulator notices drafted.</p>
+        <p className="mt-2 text-muted">{k.runs} runs in the audit chain. {k.openBreakers} {k.openBreakers === 1 ? "breaker" : "breakers"} open. {k.notices} regulator {k.notices === 1 ? "notice" : "notices"} drafted.</p>
         <div className="mt-4 h-56" role="img" aria-label={data.map((d) => `${d.name} ${d.n}`).join(", ")}>
           <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 500, height: 224 }}>
             <BarChart data={data} margin={{ top: 22, right: 4, left: 4, bottom: 0 }}>
               <XAxis dataKey="name" tick={{ fill: "#17211C", fontSize: 13 }} stroke="#17211C" tickLine={false} />
               <YAxis hide allowDecimals={false} />
-              <Bar dataKey="n" isAnimationActive={false}>{data.map((d) => <Cell key={d.name} fill={d.fill} />)}<LabelList dataKey="n" position="top" fill="#17211C" /></Bar>
+              <Bar dataKey="n" barSize={56} isAnimationActive={false}>{data.map((d) => <Cell key={d.name} fill={d.fill} />)}<LabelList dataKey="n" position="top" fill="#17211C" /></Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>

@@ -17,9 +17,9 @@ export function SlideDeck({ slides, label }: { slides: Slide[]; label: string })
   const s = slides[i];
   return (
     <section aria-roledescription="carousel" aria-label={label} className="wrap">
-      <div id="deck-frame" className="tile flex min-h-[34rem] flex-col border-ink p-6 sm:p-10 lg:aspect-video lg:min-h-0" aria-live="polite">
+      <div id="deck-frame" className="tile flex min-h-[26rem] flex-col border-ink p-6 sm:p-10 lg:aspect-video lg:min-h-0" aria-live="polite">
         <h2 className="max-w-[24ch] text-4xl sm:text-6xl">{s.title}</h2>
-        <div className="mt-6 flex min-h-0 flex-1 flex-col justify-center text-lg lg:text-xl">{s.body}</div>
+        <div className="mt-6 flex min-h-0 flex-1 flex-col justify-start text-lg lg:justify-center lg:text-xl">{s.body}</div>
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <button type="button" className="btn" onClick={() => go(i - 1)} disabled={i === 0}><ChevronLeft aria-hidden className="size-5" />Previous</button>

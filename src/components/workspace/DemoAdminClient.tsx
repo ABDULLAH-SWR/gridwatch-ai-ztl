@@ -72,22 +72,25 @@ export function DemoAdminClient() {
   return (
     <>
       <PageHeader title="Control engineer demo" lead="You are on shift with two signing engineers. Each button runs one live scenario." />
-      <div className="wrap space-y-8 pb-16">
+      <div className="wrap space-y-8">
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div className="min-w-0 space-y-6 lg:sticky lg:top-24">
           <ol className="tile">
             {rows.map((s) => <ScenarioRow key={s.code} {...s} busy={busy !== null} running={busy === s.code} active={shown?.code === s.code} />)}
           </ol>
-          <div className="min-w-0 space-y-6">
-            <section aria-label={`${station} single-line diagram`} className="tile min-w-0 p-5">
-              <SingleLineDiagram stationId={station} />
-              {station === "TNG" && <button type="button" className="btn btn-sm mt-3" disabled={busy !== null || tngOpen.length === 0} onClick={restore}>Close breakers</button>}
-            </section>
             {view === "G2" && (
               <section aria-label="Order progress" aria-live="polite" className="tile p-5">
+                <h2 className="mb-3 text-2xl">Order progress</h2>
                 <ol className="space-y-2">{STAGES.map((s, i) => <li key={s} className={`flex items-center gap-3 ${i < done ? "font-bold text-live" : "text-muted"}`}><Glyph closed={i < done} />{s}<span className="text-sm">{i < done ? "Done" : "Not yet"}</span></li>)}</ol>
                 {done === 5 && notice && <div className="mt-4"><NoticeList notices={[notice]} /></div>}
               </section>
             )}
+          </div>
+          <div className="min-w-0 space-y-6">
+            <section aria-label={`${station} single-line diagram`} className="board min-w-0 p-5">
+              <SingleLineDiagram stationId={station} />
+              {station === "TNG" && <button type="button" className="btn btn-sm mt-3" disabled={busy !== null || tngOpen.length === 0} onClick={restore}>Close breakers</button>}
+            </section>
             <section aria-label="Result" aria-live="polite" className="tile min-w-0 p-5">
               {busy && !shown ? <Skeleton label="The agents are checking the request." /> : shown ? (
                 <div className="space-y-5">

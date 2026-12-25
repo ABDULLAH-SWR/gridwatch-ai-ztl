@@ -19,12 +19,21 @@ export function Kpis() {
   return <Table label="Demo targets and current board figures" head={["Outcome", "Before", "Demo targets", "On this board now"]} rows={DEMO_TARGETS.map((t, i) => [<strong key="l">{t.label}</strong>, t.before, <span key="t" className="reading">{t.target}</span>, now[i]])} />;
 }
 
+/** Track runs to 160%; the ink tick marks 100% of capacity in service. */
+function LoadBar({ pct }: { pct: number }) {
+  const tone = pct >= 100 ? "bg-trip" : pct >= 80 ? "bg-caution" : "bg-live";
+  return (
+    <span className="flex items-center gap-3"><span className="reading w-14 text-right">{pct.toFixed(1)}%</span>
+      <span aria-hidden className="recess relative h-3.5 w-32"><span className={`absolute inset-y-0 left-0 ${tone}`} style={{ width: `${Math.min(100, pct / 1.6)}%` }} /><span className="absolute -inset-y-1 w-0.5 bg-ink" style={{ left: "62.5%" }} /></span></span>
+  );
+}
+
 export function Stations() {
   const { state } = useStore();
   const rows = SUBSTATIONS.map((s) => {
     const load = s.loadMW - FEEDERS.filter((f) => f.stationId === s.id && state.openBreakers.includes(f.breakerId)).reduce((a, f) => a + f.loadMW, 0);
     const mva = load / PF, avail = TOTAL_MVA(s.id), pct = (mva / avail) * 100;
-    return [<strong key="n">{s.name}</strong>, load.toFixed(1), mva.toFixed(1), `${avail} MVA`, `${pct.toFixed(1)}%`, <LoadingBadge key="b" state={loadingState(pct)} />];
+    return [<strong key="n">{s.name}</strong>, load.toFixed(1), mva.toFixed(1), `${avail} MVA`, <LoadBar key="p" pct={pct} />, <LoadingBadge key="b" state={loadingState(pct)} />];
   });
   return <Table label="Station loading" head={["Station", "Load MW", "MVA", "In service", "Loading", "State"]} rows={rows} />;
 }

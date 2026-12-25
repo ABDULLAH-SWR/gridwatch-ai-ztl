@@ -46,7 +46,7 @@ export function Navbar() {
         </div>
         <label className="flex items-center gap-2 text-sm max-sm:w-full">
           <span className="font-bold lg:sr-only">Role</span>
-          <select className="field min-h-9 py-1 shrink-0 sm:w-42" value={state.role} onChange={(e) => setRole(e.target.value as Role)}>{ROLES.map((r) => <option key={r}>{r}</option>)}</select>
+          <select className="field min-h-9 min-w-0 py-1 sm:w-42 sm:shrink-0" value={state.role} onChange={(e) => setRole(e.target.value as Role)}>{ROLES.map((r) => <option key={r}>{r}</option>)}</select>
         </label>
         {open && (
           <nav id="quick-nav" aria-label="Judge Quick-Nav" className="tile absolute inset-x-3 top-full mt-1 max-h-[75dvh] overflow-y-auto border-ink p-3 shadow-[0_14px_36px_rgb(23_33_28/0.22)] sm:left-auto sm:w-[40rem]">
