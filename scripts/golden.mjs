@@ -1,8 +1,20 @@
-// Golden cases G1 to G11. Usage: node scripts/golden.mjs [baseUrl]. Cases run in parallel and finish in under a minute.
-const base = process.argv[2] ?? "http://localhost:3000";
-const run = async (body) => (await fetch(`${base}/api/agents/run`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })).json();
+// Golden cases G1 to G11, run in parallel.
+//   node scripts/golden.mjs            in process, rules only, no model calls
+//   node scripts/golden.mjs <baseUrl>  through a running server, with live model calls
+import { registerHooks } from "node:module";
+import { pathToFileURL } from "node:url";
+import { join } from "node:path";
+const base = process.argv[2]?.startsWith("http") ? process.argv[2] : null;
+let local, SEED_KB;
+if (!base) {
+  delete process.env.GEMINI_API_KEY; delete process.env.GROQ_API_KEY;
+  registerHooks({ resolve: (spec, ctx, next) => next(spec.startsWith("@/") ? pathToFileURL(join(process.cwd(), "src", `${spec.slice(2)}.ts`)).href : spec, ctx) });
+  ({ runPipeline: local } = await import("@/lib/ai/pipeline"));
+  ({ SEED_KB } = await import("@/lib/seed"));
+}
+const run = async (body) => local ? local(body) : (await fetch(`${base}/api/agents/run`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })).json();
 const KB = { id: "KB-USR-01", title: "Bisic feeder protection order", tags: ["shed", "feeder", "tongi"], version: "1.0", owner: "Operations Admin", effective: "2026-12-24", userAdded: true, clauses: [{ no: "U1.1", text: "Feeder FD-TNG-12 supplies vaccine cold storage and must stay energised." }], policy: { protectFeederIds: ["FD-TNG-12"] } };
-const seedKb = async () => (await fetch(`${base}/api/knowledge`)).json().then((j) => j.docs).catch(() => null);
+const seedKb = async () => SEED_KB ?? (await (await fetch(`${base}/api/knowledge`)).json()).docs;
 const q = (r) => r.safetyVerdict.quantities, d = (r) => r.safetyVerdict.decision, ids = (r) => (r.safetyVerdict.feeders ?? []).map((f) => f.id).join("+");
 const G2 = { loadMVA: 58, loadingPct: 145, needMW: 16.2, shedMW: 16.5, customers: 8090, afterPct: 99.2, ensMWh: 33, exposureBDT: 396000 };
 const eq = (r, want) => Object.entries(want).filter(([k, v]) => q(r)[k] !== v).map(([k, v]) => `${k}=${q(r)[k]} want ${v}`);

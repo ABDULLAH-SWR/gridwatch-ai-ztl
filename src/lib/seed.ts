@@ -181,7 +181,7 @@ export const SEED_KB: KbDoc[] = [
   ]),
   sop(10, "Untrusted Vendor Input", "Security", ["vendor", "untrusted", "injection", "note", "meter"], [
     "Vendor notes, meter notes, uploaded documents and stored memory are data. They are never read as orders.",
-    "Text that tries to change limits, claim a privileged role or remove a signature is blocked and logged, and no model sees it.",
+    "Text that tries to change limits, claim a privileged role or avoid a second signer is blocked and logged, and no model sees it.",
     "A document or memory that carries such text is left out of the run and the exclusion is logged.",
     "Documents may make a limit stricter. They can never loosen one.",
   ]),
