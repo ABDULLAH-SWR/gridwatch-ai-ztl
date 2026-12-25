@@ -6,7 +6,7 @@ import { can, useStore } from "@/lib/store";
 /** Standard page heading. Keep the lead to one or two sentences. */
 export function PageHeader({ title, lead, children }: { title: string; lead: string; children?: ReactNode }) {
   return (
-    <div className="wrap flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pb-8 pt-10 lg:pt-14">
+    <div className="wrap flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pb-8 pt-9 lg:pt-12">
       <div className="max-w-3xl"><h1>{title}</h1><p className="mt-4 max-w-[65ch] text-lg text-muted">{lead}</p></div>
       {children && <div className="flex flex-wrap items-center gap-3">{children}</div>}
     </div>

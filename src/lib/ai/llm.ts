@@ -4,8 +4,8 @@ export interface LlmReply { answer: string; citations: string[] }
 export interface Hop { model: string; ok: boolean; note: string; latencyMs: number }
 type Raw = { answer?: unknown; echo?: { decision?: unknown; quantities?: Record<string, unknown>; assetIds?: unknown }; citations?: unknown };
 
-/** Accepts a hop only when the model repeats the engine's gate, numbers and IDs exactly and cites nothing unknown. */
-export function checkEcho(raw: Raw, v: SafetyVerdict, allowed: string[]): string | null {
+/** Accepts a hop only when the model repeats the engine's gate, numbers and IDs exactly, cites nothing unknown and invents no redaction token. */
+export function checkEcho(raw: Raw, v: SafetyVerdict, allowed: string[], tokens: string[] = []): string | null {
   if (typeof raw.answer !== "string" || raw.answer.trim().length < 12) return "no answer text";
   if (raw.echo?.decision !== v.decision) return "gate decision mismatch";
   const got = raw.echo?.quantities ?? {}, want = v.quantities;
@@ -14,6 +14,7 @@ export function checkEcho(raw: Raw, v: SafetyVerdict, allowed: string[]): string
   const ids = Array.isArray(raw.echo?.assetIds) ? raw.echo.assetIds.map(String) : [];
   if (ids.length !== v.assetIds.length || v.assetIds.some((a) => !ids.includes(a))) return "asset ID mismatch";
   if (!Array.isArray(raw.citations) || raw.citations.some((c) => !allowed.includes(String(c)))) return "unknown citation";
+  if ((raw.answer.match(/\[[A-Z]+_\d+\]/g) ?? []).some((t) => !tokens.includes(t))) return "invented redaction token";
   return null;
 }
 
@@ -43,7 +44,7 @@ async function groq(prompt: string): Promise<string> {
 }
 
 /** Runs the cascade. `prompt` must already be redacted. */
-export async function explain(prompt: string, v: SafetyVerdict, allowed: string[]): Promise<{ reply?: LlmReply; model?: string; hops: Hop[] }> {
+export async function explain(prompt: string, v: SafetyVerdict, allowed: string[], tokens: string[] = []): Promise<{ reply?: LlmReply; model?: string; hops: Hop[] }> {
   const hops: Hop[] = [];
   const plan: [string, () => Promise<string>][] = [];
   if (process.env.GEMINI_API_KEY) {
@@ -56,7 +57,7 @@ export async function explain(prompt: string, v: SafetyVerdict, allowed: string[
     const done = (ok: boolean, note: string) => hops.push({ model, ok, note, latencyMs: Math.round(performance.now() - t) });
     try {
       const raw = parse(await call());
-      const bad = checkEcho(raw, v, allowed);
+      const bad = checkEcho(raw, v, allowed, tokens);
       if (bad) { done(false, `rejected: ${bad}`); continue; }
       done(true, "echo matched");
       return { reply: { answer: String(raw.answer).trim(), citations: (raw.citations as string[]).map(String) }, model, hops };

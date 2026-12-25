@@ -45,5 +45,6 @@ const v = { decision: "BLOCK", quantities: { a: 1.5 }, assetIds: ["X"] }, good =
 t("echo accepts exact copy", checkEcho(good, v, ["S"]) === null);
 t("echo rejects changed number", checkEcho({ ...good, echo: { ...good.echo, quantities: { a: 1.6 } } }, v, ["S"]) !== null);
 t("echo rejects unknown citation", checkEcho({ ...good, citations: ["Z"] }, v, ["S"]) !== null);
+t("echo rejects an invented redaction token", checkEcho({ ...good, answer: "Ask [NAME_1] to resubmit." }, v, ["S"]) !== null && checkEcho({ ...good, answer: "Ask [NAME_1] to resubmit." }, v, ["S"], ["[NAME_1]"]) === null);
 t("station names are not personal data", redact("Savar Solar, Tongi General Hospital, Uttara Crescent Hospital").hits.length === 0);
 process.exit(bad ? 1 : 0);
