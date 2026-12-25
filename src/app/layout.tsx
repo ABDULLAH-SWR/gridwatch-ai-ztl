@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Martian_Mono, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import type { ReactNode } from "react";
 import { Navbar } from "@/components/Navbar";
+import { ResetButton } from "@/components/ui/ResetButton";
 import { Toaster } from "@/components/ui/Toast";
 import { StoreProvider } from "@/lib/store";
 import "./globals.css";
@@ -24,7 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <StoreProvider>
           <Navbar />
           <main id="main" className="flex-1 pb-20">{children}</main>
-          <footer className="border-t border-seam bg-tile"><p className="wrap py-6 text-sm text-muted">GridWatch AI is a demonstration. Turag Valley Power, its stations, people and tariff are fictional.</p></footer>
+          <footer className="border-t border-seam bg-tile"><div className="wrap flex flex-wrap items-center justify-between gap-4 py-6"><p className="text-sm text-muted">GridWatch AI is a demonstration. Turag Valley Power, its stations, people and tariff are fictional.</p><ResetButton /></div></footer>
           <Toaster />
         </StoreProvider>
       </body>

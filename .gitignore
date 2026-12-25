@@ -43,3 +43,8 @@ next-env.d.ts
 .claude/
 .mcp.json
 .env*
+
+.vercel
+.env*
+
+.playwright-mcp/

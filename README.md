@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GridWatch AI
 
-## Getting Started
+A demonstration control-room assistant for the fictional Turag Valley Power. It checks grid requests against seeded telemetry and written procedures, blocks what is unsafe or untrusted, and sends high-impact switching to two engineers.
 
-First, run the development server:
+## Run locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+    npm install
+    npm run dev
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. For a production build: `npm run build && npm start`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Both are optional. Without them the app answers in Fallback Mode from the rules.
 
-## Learn More
+- `GEMINI_API_KEY`
+- `GROQ_API_KEY`
 
-To learn more about Next.js, take a look at the following resources:
+## Project map
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/app` pages and API routes
+- `src/components/ui` shared parts; `workspace`, `governance`, `showcase` page parts
+- `src/lib/ai` rules (`engine.ts`), redaction (`pii.ts`), model cascade (`llm.ts`), order of steps (`pipeline.ts`)
+- `src/lib/store.tsx` browser state; `seed.ts` demo data; `hash.ts` audit hashing
+- `docs/GOVERNANCE.md` governance notes; `master-prompt.txt` build prompt
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API
 
-## Deploy on Vercel
+| Route | Purpose |
+|---|---|
+| `POST /api/agents/run` | `{ input, kbDocs?, pinnedMemory?, settings? }` returns `{ answer, trace, citations, safetyVerdict, auditEntries, engine, modelUsed }` |
+| `POST /api/workflows/execute` | `{ workflowId, kbDocs, pinnedMemory, settings }`, same response shape |
+| `GET /api/knowledge` | Returns `{ docs }`, the seeded procedures |
+| `POST /api/knowledge` | `{ query, kbDocs? }` returns `{ results }` from retrieval |
+| `POST /api/audit` | `{ entries }` returns `{ valid, firstBroken, length }` |
+| `GET /api/health` | Server, hash check, which model keys are present |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+No route keeps state.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Golden test
+
+    node scripts/golden.mjs <baseUrl>
+
+## Interpretations
+
+- Telemetry quality is stored on the asset, falling back to the station, because G7 and G9 are both at Gazipur.
+- Margins use the forecast at the window start.
+- A knowledge-base minimum margin raises the block floor and never lowers the 15% pass line.
+- MEM-03 applies to Savar only.
+- A paused agent forces a human signature.
+- Requests are filed by the coordinator, so both engineers can sign.
+- Seeded breaker state is not sent to the server, so the engine always evaluates seeded telemetry.

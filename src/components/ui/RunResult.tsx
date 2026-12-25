@@ -5,7 +5,7 @@ import { useStore } from "@/lib/store";
 import { DecisionBadge, EngineBadge, LoadingBadge } from "@/components/ui/Badges";
 
 const UNITS: Record<string, [string, string]> = {
-  loadMW: ["Load", "MW"], loadMVA: ["Load", "MVA"], loadingPct: ["Loading", "%"], remainingMVA: ["Capacity left", "MVA"], marginPct: ["Margin", "%"], nextWindowMarginPct: ["Next window margin", "%"],
+  loadMW: ["Load", "MW"], loadMVA: ["Apparent load", "MVA"], loadingPct: ["Loading", "%"], remainingMVA: ["Capacity left", "MVA"], marginPct: ["Margin", "%"], nextWindowMarginPct: ["Next window margin", "%"],
   availableMVA: ["In service", "MVA"], needMW: ["Shed needed", "MW"], shedMW: ["Shed chosen", "MW"], customers: ["Customers", ""], afterPct: ["Loading after", "%"], ensMWh: ["Energy not served", "MWh"], exposureBDT: ["Exposure, BDT", ""],
   feederMW: ["Feeder load", "MW"], movedMVA: ["Load moved", "MVA"], tieLoadingPct: ["Tie loading", "%"], tieMarginPct: ["Tie margin", "%"], bidAmount: ["Bid", ""], ceiling: ["Physical ceiling", ""], overbidPct: ["Overbid", "%"], forgeryScore: ["Forgery score", ""], logsExamined: ["Logs examined", ""],
 };

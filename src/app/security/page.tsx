@@ -1,5 +1,8 @@
-import { PageHeader } from "@/components/ui/Page";
+import type { Metadata } from "next";
+import { SecurityView } from "@/components/governance/SecurityView";
+
+export const metadata: Metadata = { title: "Security", description: "OWASP mapping, redaction and injection testers, and compliance status." };
 
 export default function Page() {
-  return <PageHeader title="Security" lead="Controls mapped to code, with live testers." />;
+  return <SecurityView />;
 }

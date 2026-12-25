@@ -1,5 +1,8 @@
-import { PageHeader } from "@/components/ui/Page";
+import type { Metadata } from "next";
+import { DataView } from "@/components/governance/DataView";
+
+export const metadata: Metadata = { title: "Data and knowledge", description: "Knowledge base, retrieval tester, data lineage, export and purge." };
 
 export default function Page() {
-  return <PageHeader title="Data" lead="Knowledge base, lineage, export and deletion." />;
+  return <DataView />;
 }

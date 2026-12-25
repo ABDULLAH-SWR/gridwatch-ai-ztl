@@ -1,5 +1,8 @@
-import { PageHeader } from "@/components/ui/Page";
+import type { Metadata } from "next";
+import { DemoUserClient } from "@/components/workspace/DemoUserClient";
+
+export const metadata: Metadata = { title: "Coordinator demo", description: "Run three coordinator requests with one click each." };
 
 export default function Page() {
-  return <PageHeader title="Coordinator demo" lead="Three requests, one click each." />;
+  return <DemoUserClient />;
 }

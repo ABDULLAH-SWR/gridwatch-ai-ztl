@@ -183,9 +183,10 @@ function createStore() {
     },
     /** Right to delete: removes everything personal or user-written. The redacted audit chain stays and still verifies. */
     purge() {
+      if (!can(state.role, "knowledge")) return deny("Auditor access is read-only.");
       const n = state.requests.length + state.memory.length + state.session.length + state.approvals.length + state.kbDocs.filter((d) => d.userAdded).length;
       set((s) => ({ requests: [], memory: [], session: [], approvals: [], notices: [], lastRun: null, bids: s.bids.map((b) => ({ ...b, vendorNote: "" })), kbDocs: s.kbDocs.filter((d) => !d.userAdded) }));
-      log("DATA_PURGED", "My data", `${n} records deleted. Audit entries hold redacted text only, so the chain is unchanged.`); toast(`${n} records deleted`, "good");
+      log("DATA_PURGED", "My data", `${n} records deleted. Audit entries hold redacted text only, so the chain is unchanged.`); toast(`${n} records deleted`, "good"); return true;
     },
     reset() { try { localStorage.removeItem(KEY); } catch { /* storage blocked */ } set(initialState()); toast("Demo data reset", "good"); },
   };
