@@ -1,0 +1,15 @@
+export const ROUTES = [
+  { href: "/", label: "Overview", hint: "Live board, KPIs and judge directory" },
+  { href: "/app", label: "Workspace", hint: "Submit requests, read the trace, sign orders" },
+  { href: "/demo-user", label: "Coordinator demo", hint: "Three one-click requests" },
+  { href: "/demo-admin", label: "Engineer demo", hint: "Shed order with both signatures" },
+  { href: "/admin", label: "Admin", hint: "Agents, thresholds, workflows, access" },
+  { href: "/data", label: "Data", hint: "Knowledge base, export, deletion" },
+  { href: "/security", label: "Security", hint: "PII and injection testers" },
+  { href: "/audit", label: "Audit", hint: "Hash chain, search, tamper test" },
+  { href: "/architecture", label: "Architecture", hint: "System diagram and API" },
+  { href: "/presentation", label: "Presentation", hint: "Eight slides" },
+  { href: "/pitchdeck", label: "Pitch deck", hint: "Ten slides" },
+  { href: "/docs", label: "Docs", hint: "Technical and governance notes" },
+  { href: "/prompt", label: "Prompt", hint: "Build prompt and rubric map" },
+] as const;
