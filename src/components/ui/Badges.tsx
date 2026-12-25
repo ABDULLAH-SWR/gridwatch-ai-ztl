@@ -14,7 +14,7 @@ export function DecisionBadge({ decision, code }: { decision: Decision; code?: b
 export function EngineBadge({ run }: { run: Pick<RunResponse, "engine" | "modelUsed"> | null | undefined }) {
   if (!run) return <span className={`${base} bg-recess text-ink`}><Cpu aria-hidden className="size-4" />No run yet</span>;
   return run.engine === "live"
-    ? <span className={`${base} max-w-full bg-live-tint text-live`}><Radio aria-hidden className="size-4 shrink-0" /><span className="truncate py-0.5">Live Model ({run.modelUsed})</span></span>
+    ? <span title={`Live Model (${run.modelUsed})`} className={`${base} max-w-full bg-live-tint text-live`}><Radio aria-hidden className="size-4 shrink-0" /><span className="truncate py-0.5">Live Model ({run.modelUsed})</span></span>
     : <span className={`${base} bg-caution-tint text-caution`}><Cpu aria-hidden className="size-4" />Fallback Mode</span>;
 }
 const STATUS: Record<ItemStatus, [string, string]> = {

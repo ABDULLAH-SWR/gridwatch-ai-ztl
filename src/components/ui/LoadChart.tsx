@@ -14,7 +14,7 @@ export function LoadChart({ stationId, height = 280, outMVA = 0 }: { stationId: 
       <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height }}>
         <LineChart data={data} margin={{ top: 18, right: 12, left: -12, bottom: 0 }}>
           <CartesianGrid stroke="#C3CCB8" vertical={false} />
-          <XAxis dataKey="t" interval={7} tick={{ fill: "#46534A", fontSize: 12 }} stroke="#17211C" tickLine={false} />
+          <XAxis dataKey="t" ticks={data.filter((_, i) => i % 8 === 0).map((d) => d.t)} interval="equidistantPreserveStart" minTickGap={14} tick={{ fill: "#46534A", fontSize: 12 }} stroke="#17211C" tickLine={false} />
           <YAxis domain={[0, top]} ticks={Array.from({ length: Math.floor(top / unit) + 1 }, (_, i) => i * unit)} tick={{ fill: "#46534A", fontSize: 12 }} axisLine={false} tickLine={false} />
           {over.length > 0 && <ReferenceArea x1={over[0].t} x2={over[over.length - 1].t} y1={cap} y2={top} fill="#F3D6CF" fillOpacity={0.8} label={{ value: "Over capacity", position: "insideTopRight", fill: "#A8231B", fontSize: 13 }} />}
           <Tooltip contentStyle={{ background: "#F3F5EE", border: "1px solid #17211C", borderRadius: 3 }} formatter={(v) => [`${v} MVA`, "Load"]} />
